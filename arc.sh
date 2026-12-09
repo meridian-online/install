@@ -25,7 +25,7 @@ REPO="meridian-online/arcform"
 BINARY="arc"
 # The DuckDB release arc is built and tested against. arc's engine shells out to
 # the `duckdb` command for a protocol's SQL steps, so a user needs it on PATH.
-DUCKDB_RECOMMENDED="v2.0.0"
+DUCKDB_RECOMMENDED="v2.0.1"
 DUCKDB_INSTALLER_URL="https://install.duckdb.org"
 # CXXFLAGS makes the bundled DuckDB report the release, which libduckdb-sys's vendored
 # development source does not (duckdb/duckdb-rs#917); drop it when duckdb-rs fixes that.
@@ -184,7 +184,7 @@ first_line() {
   printf '%s\n' "$1" | awk 'NF { sub(/^[ \t]+/, ""); sub(/[ \t\r]+$/, ""); print; exit }'
 }
 
-# The version the duckdb at $1 prints, `v2.0.0`, or nothing; run as the probe
+# The version the duckdb at $1 prints, `v2.0.1`, or nothing; run as the probe
 # runs it.
 duckdb_version_of() {
   DUCKDB_AGENT_MODE=0 "$1" -no-init --version < /dev/null 2> /dev/null \
@@ -514,11 +514,11 @@ st_duckdb() {
   # A DuckDB 2.x whose probe fails for another reason, with DuckDB's
   # several-line error: its message, a blank line, then LINE 1: and a caret.
   # shellcheck disable=SC2016
-  printf '#!/bin/sh\ncase "$*" in\n  *--version*) echo "v2.0.0 (Cyanoptera) d54cbbe3df" ;;\n  *sql_tokenize*)\n    printf "IO Error: Could not open the temporary directory\\n\\nLINE 1: SELECT count(*)\\n        ^\\n" >&2\n    exit 1\n    ;;\nesac\nexit 0\n' \
+  printf '#!/bin/sh\ncase "$*" in\n  *--version*) echo "v2.0.1 (Cyanoptera) d54cbbe3df" ;;\n  *sql_tokenize*)\n    printf "IO Error: Could not open the temporary directory\\n\\nLINE 1: SELECT count(*)\\n        ^\\n" >&2\n    exit 1\n    ;;\nesac\nexit 0\n' \
     > "${st_dd}/failing/duckdb"
   # A DuckDB 2.x whose probe fails and prints nothing.
   # shellcheck disable=SC2016
-  printf '#!/bin/sh\ncase "$*" in\n  *--version*) echo "v2.0.0 (Cyanoptera) d54cbbe3df" ;;\n  *sql_tokenize*) exit 1 ;;\nesac\nexit 0\n' \
+  printf '#!/bin/sh\ncase "$*" in\n  *--version*) echo "v2.0.1 (Cyanoptera) d54cbbe3df" ;;\n  *sql_tokenize*) exit 1 ;;\nesac\nexit 0\n' \
     > "${st_dd}/silent/duckdb"
   chmod +x "${st_dd}/good/duckdb" "${st_dd}/lacking/duckdb" "${st_dd}/old/duckdb" "${st_dd}/failing/duckdb" "${st_dd}/silent/duckdb"
   # DuckDB's installer: logs the version it was asked for, and puts the good
