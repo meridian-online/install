@@ -96,10 +96,10 @@ resolve_version() {
     return
   fi
 
-  # Brightfield releases are published as prereleases, and the GitHub
-  # "releases/latest" endpoint excludes prereleases — it would 404 here.
-  # Query the releases LIST instead (newest-first, includes prereleases)
-  # and take the first entry's tag_name.
+  # Releases before 0.1.9 are pre-releases, and an ad-hoc build still is one.
+  # The GitHub "releases/latest" endpoint skips pre-releases, so it would miss
+  # them. Query the releases LIST instead (newest-first, includes both
+  # kinds) and take the first entry's tag_name.
   local api_url="https://api.github.com/repos/${REPO}/releases"
   local response tag
 
