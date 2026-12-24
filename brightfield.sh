@@ -183,7 +183,8 @@ install_binary() {
   mkdir -p "${version_dir}"
 
   # Extract binary. Brightfield's tarball nests everything under a top-level
-  # "brightfield-<version>-<target>/" directory (binary + LICENSE + examples),
+  # "brightfield-<version>-<target>/" directory (binary, bundled engine and
+  # finetype, licences, examples and README.txt),
   # so strip that leading component to land the binary directly in the
   # versioned directory.
   info "extracting to ${version_dir}..."
@@ -320,8 +321,8 @@ main() {
   echo "  Brightfield ${version} installed successfully!"
   echo ""
 
-  # Brightfield is a GUI app: launching it opens a window rather than printing
-  # to the terminal, so there is no --version flag to probe here. Because this
+  # Brightfield is a GUI app: launching it opens a window, so the installer does
+  # not start it here (`brightfield --version` prints the version). Because this
   # binary arrived via the install-command channel (curl attaches no macOS
   # quarantine attribute), Gatekeeper won't block the first launch.
   if command -v brightfield &>/dev/null; then
