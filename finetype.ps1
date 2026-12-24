@@ -8,7 +8,7 @@
 #
 # Usage:
 #   irm https://install.meridian.online/finetype/win | iex
-#   irm https://install.meridian.online/finetype/win | iex -Args 'v0.6.12'
+#   & ([scriptblock]::Create((irm https://install.meridian.online/finetype/win))) 'v0.6.12'
 #
 
 $ErrorActionPreference = 'Stop'
